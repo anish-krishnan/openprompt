@@ -1,6 +1,7 @@
 """FastAPI backend for OpenPrompt - Prompt Engineering Training App."""
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,11 @@ from models import (
     TestResult,
 )
 from sandbox import execute_code
+from llm import generate_code, LLMError
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="OpenPrompt API", version="0.1.0")
 
@@ -101,12 +107,7 @@ async def submit_prompt(challenge_id: str, request: SubmitRequest):
         Generated code and test results
 
     Raises:
-        HTTPException: 404 if challenge not found
-
-    TODO: Implement LLM integration:
-        1. Send prompt to Ollama API (http://localhost:11434/api/generate)
-        2. Extract Python code from LLM response
-        3. Pass code to sandbox for execution
+        HTTPException: 404 if challenge not found, 500 if LLM error
     """
     if challenge_id not in challenges_data:
         raise HTTPException(
@@ -116,12 +117,20 @@ async def submit_prompt(challenge_id: str, request: SubmitRequest):
 
     challenge = Challenge(**challenges_data[challenge_id])
 
-    # TODO: Call LLM to generate code from request.prompt
-    # For now, return placeholder response
-    generated_code = "# TODO: LLM-generated code will appear here\ndef solve(input_str):\n    pass"
+    # Generate code using LLM
+    try:
+        logger.info(f"Generating code for challenge '{challenge_id}'")
+        generated_code = await generate_code(request.prompt)
+        logger.info("Code generation successful")
+    except LLMError as e:
+        logger.error(f"LLM error: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="LLM service unavailable. Please try again."
+        )
 
     # TODO: Execute the generated code in sandbox
-    # For now, use the stub implementation
+    # For now, use the stub implementation that returns empty results
     test_results = execute_code(generated_code, challenge.test_cases)
 
     return SubmitResponse(

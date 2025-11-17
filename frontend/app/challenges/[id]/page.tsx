@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { getChallenge, submitPrompt } from "@/lib/api";
 import type { Challenge, SubmitResponse } from "@/types";
 import TestResults from "@/components/TestResults";
@@ -167,9 +169,17 @@ export default function ChallengePage() {
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
               Generated Code
             </h3>
-            <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto">
-              <code>{result.generated_code}</code>
-            </pre>
+            <SyntaxHighlighter
+              language="python"
+              style={vscDarkPlus}
+              showLineNumbers={true}
+              customStyle={{
+                borderRadius: "0.5rem",
+                fontSize: "0.875rem",
+              }}
+            >
+              {result.generated_code}
+            </SyntaxHighlighter>
           </div>
 
           <TestResults results={result.test_results} />
