@@ -1,0 +1,23 @@
+{
+  "challenges": [
+    {
+      "id": "reverse_words",
+      "title": "Word Transformer",
+      "description": "Figure out what this function should do from the test cases",
+      "test_cases": [
+        {
+          "input": "hello world",
+          "expected_output": "olleh dlrow"
+        },
+        {
+          "input": "Python Programming",
+          "expected_output": "nohtyP gnimmargorP"
+        },
+        {
+          "input": "a b c",
+          "expected_output": "a b c"
+        }
+      ]
+    }
+  ]
+}
