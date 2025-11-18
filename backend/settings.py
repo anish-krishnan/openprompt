@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     model_name: str = "codellama:7b"
     llm_timeout: int = 30
 
+    # Code Execution Configuration
+    code_timeout: int = 5
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

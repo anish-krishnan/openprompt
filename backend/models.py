@@ -34,6 +34,7 @@ class TestResult(BaseModel):
     expected: str
     actual: str
     passed: bool
+    error_type: str | None = None  # "syntax", "exception", "timeout", or None
 
 
 class SubmitResponse(BaseModel):
