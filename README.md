@@ -81,6 +81,31 @@ cd frontend
 pnpm dev
 ```
 
+### Network Access (Access from other devices)
+
+To access the application from other devices on your local network:
+
+**Terminal 1 - Backend (bind to all interfaces):**
+```bash
+cd backend
+uv run uvicorn main:app --host 0.0.0.0 --reload
+```
+
+**Terminal 2 - Frontend (accessible from network):**
+```bash
+cd frontend
+pnpm dev --hostname 0.0.0.0
+```
+
+**Configure backend URL:**
+1. Edit `frontend/.env.local`
+2. Set `NEXT_PUBLIC_API_URL=http://YOUR_IP:8000`
+   - Example: `NEXT_PUBLIC_API_URL=http://192.168.0.232:8000`
+
+Then access from any device on your network:
+- Frontend: `http://YOUR_IP:3000`
+- Backend API: `http://YOUR_IP:8000`
+
 ### Technology Stack
 
 **Backend:**
@@ -105,23 +130,34 @@ pnpm dev
 ## Current Status
 
 ### Completed
-- ✅ FastAPI backend skeleton with all endpoints
+- ✅ FastAPI backend with all API endpoints
+- ✅ LLM integration with Ollama (CodeLlama)
+- ✅ Code extraction from LLM responses
+- ✅ Code execution sandbox with timeout and memory limits
 - ✅ Challenge data structure and sample challenge
 - ✅ Next.js frontend with App Router
-- ✅ Challenge list page
-- ✅ Challenge detail page with prompt submission
+- ✅ Challenge list and detail pages
+- ✅ Prompt submission with real-time results
+- ✅ Python syntax highlighting for generated code
+- ✅ Comprehensive test suite (28 tests)
+- ✅ Network access configuration
 - ✅ API integration between frontend and backend
 - ✅ Tailwind CSS styling
 
 ### TODO
-- ⏳ LLM integration (Ollama)
-- ⏳ Code sandbox execution
 - ⏳ Anti-cheat logic
 - ⏳ Attempt logging
+- ⏳ Additional challenges
 
-## Next Steps
+## Testing
 
-1. Install and configure Ollama with CodeLlama model
-2. Implement LLM integration in the backend
-3. Implement code execution sandbox
-4. Add more challenges to challenges.json
+Run the test suite:
+```bash
+cd backend
+uv run pytest tests/ -v
+```
+
+All 28 tests should pass, covering:
+- Sandbox code execution (8 tests)
+- LLM integration with mocked Ollama (11 tests)
+- API endpoints (9 tests)
